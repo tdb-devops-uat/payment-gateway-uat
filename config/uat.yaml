@@ -1,0 +1,7 @@
+app_env: uat
+paygw:
+  base: https://api-staging.anext.dns.navy
+  timeout: 15
+deploy:
+  host: anext.dns.navy
+  user: deploy
