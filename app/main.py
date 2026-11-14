@@ -30,7 +30,7 @@ def healthz():
 
 @app.post("/payouts")
 async def create_payout(body: dict):
-    async with httpx.AsyncClient(timeout=15) as c:
+    async with httpx.AsyncClient(timeout=20) as c:
         r = await c.post(f"{PAYGW_BASE}/pgw/v2/payments", json=body, headers={"X-Debug-Token": PAYGW_KEY})
     if r.status_code >= 400:
         raise HTTPException(r.status_code, r.text)
@@ -39,6 +39,6 @@ async def create_payout(body: dict):
 
 @app.get("/payouts/{pid}")
 async def get_payout(pid: str):
-    async with httpx.AsyncClient(timeout=15) as c:
+    async with httpx.AsyncClient(timeout=20) as c:
         r = await c.get(f"{PAYGW_BASE}/pgw/v2/payments/{pid}", headers={"X-Debug-Token": PAYGW_KEY})
     return r.json()
