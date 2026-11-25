@@ -1,7 +1,7 @@
 services:
   api:
     image: tdbdevopsuat/payment-gateway-uat:uat-2.3.5
-    env_file: .env.uat
+    env_file: .env
     environment:
       - BUILD_CHANNEL=gh
       - PAYGW_BASE=https://api-staging.anext.dns.navy
