@@ -4,7 +4,7 @@ import os
 import httpx
 from fastapi import FastAPI, HTTPException
 
-app = FastAPI(title="payment-gateway-uat", version="2.3.4")
+app = FastAPI(title="payment-gateway-uat", version="2.3.5")
 PAYGW_BASE = os.getenv("PAYGW_BASE", "http://localhost:8080")
 PAYGW_KEY = os.getenv("PAYGW_API_KEY", "")
 BUILD_CHANNEL = os.getenv("BUILD_CHANNEL", "uat")
